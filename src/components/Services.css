@@ -1,0 +1,241 @@
+/* ── Services Section ── */
+.services__header {
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto 4rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.services__title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.services__subtitle {
+  font-size: 1.05rem;
+  color: var(--text-secondary);
+  line-height: 1.7;
+}
+
+/* ── Grid ── */
+.services__grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+}
+
+/* ── Card ── */
+.services__card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 2rem;
+  overflow: hidden;
+  cursor: default;
+  /* Isolated stacking context: z-index children are self-contained */
+  isolation: isolate;
+  /* Smooth lift transition — defined here, triggered by :hover */
+  transition:
+    transform 0.32s cubic-bezier(0.4, 0, 0.2, 1),
+    box-shadow 0.32s cubic-bezier(0.4, 0, 0.2, 1),
+    border-color 0.32s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Pure CSS hover — no JS class needed, no flicker */
+.services__card:hover {
+  transform: translateY(-6px) scale(1.01);
+  box-shadow: var(--shadow-card-hover), var(--shadow-gold);
+  border-color: rgba(212, 175, 55, 0.35);
+}
+
+/* Override glass-card's own :hover so there's no conflict */
+.services__card.glass-card:hover {
+  transform: translateY(-6px) scale(1.01);
+  box-shadow: var(--shadow-card-hover), var(--shadow-gold);
+  border-color: rgba(212, 175, 55, 0.35);
+}
+
+/* Number watermark — decorative, sits behind all content */
+.services__card-num {
+  position: absolute;
+  top: 1.2rem;
+  right: 1.5rem;
+  font-family: var(--font-display);
+  font-size: 3.5rem;
+  font-weight: 900;
+  color: rgba(255,255,255,0.03);
+  line-height: 1;
+  user-select: none;
+  pointer-events: none;
+  transition: color var(--transition-mid);
+  /* Behind content */
+  z-index: 0;
+}
+
+.services__card:hover .services__card-num {
+  color: rgba(212, 175, 55, 0.06);
+}
+
+/* ── Icon ── */
+.services__card-icon {
+  position: relative;
+  z-index: 1;
+  width: 56px;
+  height: 56px;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform var(--transition-mid);
+}
+
+.services__card:hover .services__card-icon {
+  transform: scale(1.1) rotate(-3deg);
+}
+
+.services__card-icon--cyan {
+  background: rgba(0,229,255,0.10);
+  color: var(--cyan);
+  border: 1px solid rgba(0,229,255,0.20);
+}
+
+.services__card-icon--gold {
+  background: rgba(212,175,55,0.10);
+  color: var(--gold);
+  border: 1px solid rgba(212,175,55,0.20);
+}
+
+.services__card-icon-glow {
+  position: absolute;
+  inset: -4px;
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity var(--transition-mid);
+  filter: blur(8px);
+  /* Inside the icon's own stacking, no z-index needed */
+}
+
+.services__card:hover .services__card-icon-glow {
+  opacity: 0.6;
+}
+
+.services__card-icon-glow--cyan { background: var(--cyan-glow); }
+.services__card-icon-glow--gold { background: var(--gold-glow); }
+
+/* ── All text content — always above decorative layers ── */
+.services__card-title,
+.services__card-subtitle,
+.services__card-desc,
+.services__card-highlight,
+.services__card-tags,
+.services__card-cta {
+  position: relative;
+  z-index: 1;
+}
+
+/* ── Text ── */
+.services__card-title {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.3;
+}
+
+.services__card-subtitle {
+  width: fit-content;
+}
+
+.services__card-desc {
+  font-size: 0.92rem;
+  color: var(--text-secondary);
+  line-height: 1.75;
+  flex: 1;
+}
+
+/* ── Highlight ── */
+.services__card-highlight {
+  font-size: 0.8rem;
+  font-weight: 600;
+  font-style: italic;
+  line-height: 1.5;
+}
+
+.services__card-highlight--gold { color: var(--gold); }
+.services__card-highlight--cyan { color: var(--cyan); }
+
+/* ── Tags ── */
+.services__card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+/* ── CTA — slides up on hover ── */
+.services__card-cta {
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity var(--transition-mid), transform var(--transition-mid);
+}
+
+.services__card:hover .services__card-cta {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.services__card-cta a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--gold);
+  text-decoration: none;
+  transition: gap var(--transition-fast);
+}
+
+.services__card-cta a:hover {
+  gap: 0.5rem;
+}
+
+/* ── Border Glow — decorative, behind everything ── */
+.services__card-border {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity var(--transition-mid);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.services__card:hover .services__card-border {
+  opacity: 1;
+}
+
+.services__card-border--gold {
+  box-shadow: inset 0 0 0 1px rgba(212,175,55,0.45), 0 0 30px rgba(212,175,55,0.12);
+}
+
+.services__card-border--cyan {
+  box-shadow: inset 0 0 0 1px rgba(0,229,255,0.40), 0 0 30px rgba(0,229,255,0.10);
+}
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  .services__grid {
+    grid-template-columns: 1fr;
+  }
+  /* Always show CTA on mobile (no hover) */
+  .services__card-cta {
+    opacity: 1;
+    transform: none;
+  }
+}

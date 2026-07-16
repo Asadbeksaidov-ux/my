@@ -1,0 +1,317 @@
+/* ── Contact Section ── */
+.contact__container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: start;
+  gap: 4rem;
+}
+
+/* ── Info Side ── */
+.contact__info {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  position: sticky;
+  top: 7rem;
+}
+
+.contact__title {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.contact__desc {
+  font-size: 1rem;
+  color: var(--text-secondary);
+  line-height: 1.8;
+}
+
+/* ── Detail Cards ── */
+.contact__details {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.contact__detail-card {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  text-decoration: none;
+  color: inherit;
+  cursor: default;
+  border-radius: var(--radius-md);
+}
+
+a.contact__detail-card {
+  cursor: pointer;
+  transition: all var(--transition-mid);
+}
+
+a.contact__detail-card:hover {
+  border-color: rgba(0,229,255,0.30);
+  transform: translateX(4px);
+}
+
+.contact__detail-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: var(--radius-sm);
+  flex-shrink: 0;
+}
+
+.contact__detail-icon--gold {
+  background: rgba(212,175,55,0.10);
+  color: var(--gold);
+  border: 1px solid rgba(212,175,55,0.15);
+}
+
+.contact__detail-icon--cyan {
+  background: rgba(0,229,255,0.10);
+  color: var(--cyan);
+  border: 1px solid rgba(0,229,255,0.15);
+}
+
+.contact__detail-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 0.15rem;
+}
+
+.contact__detail-value {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.contact__detail-arrow {
+  margin-left: auto;
+  color: var(--cyan);
+  opacity: 0;
+  transform: translateX(-4px);
+  transition: all var(--transition-fast);
+  font-size: 1.1rem;
+}
+
+a.contact__detail-card:hover .contact__detail-arrow {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* ── Availability ── */
+.contact__availability {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  padding: 0.75rem 1rem;
+  background: rgba(39,174,96,0.07);
+  border: 1px solid rgba(39,174,96,0.20);
+  border-radius: 999px;
+  width: fit-content;
+}
+
+.contact__availability strong {
+  color: #27ae60;
+}
+
+.contact__avail-dot {
+  width: 8px; height: 8px;
+  background: #27ae60;
+  border-radius: 50%;
+  box-shadow: 0 0 6px #27ae60;
+  animation: blink 1.5s ease-in-out infinite;
+  flex-shrink: 0;
+}
+
+/* ── Form Card ── */
+.contact__form-card {
+  padding: 2rem;
+  border-radius: var(--radius-lg);
+}
+
+.contact__form-header {
+  margin-bottom: 1.5rem;
+}
+
+.contact__form-title {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 0.25rem;
+}
+
+.contact__form-sub {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+/* ── Form Fields ── */
+.contact__form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+.contact__field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  position: relative;
+}
+
+.contact__label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  letter-spacing: 0.03em;
+  transition: color var(--transition-fast);
+}
+
+.contact__field--focused .contact__label {
+  color: var(--gold);
+}
+
+.contact__field--error .contact__label {
+  color: #e74c3c;
+}
+
+.contact__input {
+  width: 100%;
+  padding: 0.8rem 1rem;
+  background: rgba(255,255,255,0.04);
+  border: 1.5px solid rgba(255,255,255,0.08);
+  border-radius: var(--radius-sm);
+  color: var(--text-primary);
+  font-size: 0.95rem;
+  font-family: var(--font-main);
+  outline: none;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast), background var(--transition-fast);
+  resize: none;
+}
+
+.contact__input::placeholder {
+  color: var(--text-muted);
+}
+
+.contact__input:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.contact__field--focused .contact__input {
+  border-color: var(--gold);
+  background: rgba(212,175,55,0.04);
+  box-shadow: 0 0 0 3px rgba(212,175,55,0.12), 0 0 16px rgba(212,175,55,0.08);
+}
+
+.contact__field--error .contact__input {
+  border-color: rgba(231,76,60,0.60);
+  box-shadow: 0 0 0 3px rgba(231,76,60,0.08);
+}
+
+.contact__textarea {
+  min-height: 120px;
+  max-height: 300px;
+  line-height: 1.65;
+}
+
+.contact__char-count {
+  position: absolute;
+  bottom: 0.6rem;
+  right: 0.75rem;
+  font-size: 0.68rem;
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+.contact__error {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.78rem;
+  color: #e74c3c;
+  font-weight: 500;
+}
+
+/* ── Submit ── */
+.contact__submit {
+  width: 100%;
+  justify-content: center;
+  padding: 0.9rem;
+  font-size: 1rem;
+  margin-top: 0.5rem;
+  transition: all var(--transition-mid), opacity var(--transition-fast);
+}
+
+.contact__submit:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+  transform: none !important;
+}
+
+/* Spinner */
+.spin {
+  animation: spin-icon 1s linear infinite;
+}
+
+@keyframes spin-icon {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+/* ── Success State ── */
+.contact__success {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 1rem;
+  padding: 2rem 0;
+}
+
+.contact__success-icon {
+  color: #27ae60;
+  animation: fadeInUp 0.5s ease both;
+  filter: drop-shadow(0 0 10px rgba(39,174,96,0.4));
+}
+
+.contact__success-title {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.contact__success-desc {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  line-height: 1.7;
+}
+
+.contact__success-desc strong {
+  color: var(--gold);
+}
+
+/* ── Responsive ── */
+@media (max-width: 900px) {
+  .contact__container {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+  .contact__info {
+    position: static;
+  }
+}

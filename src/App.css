@@ -1,0 +1,9 @@
+/* App-level layout resets */
+#root {
+  isolation: isolate;
+}
+
+main {
+  position: relative;
+  z-index: 1;
+}
