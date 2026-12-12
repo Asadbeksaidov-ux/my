@@ -41,10 +41,7 @@ export default function Contact() {
     return e
   }
 
-  const BOT_TOKEN = '8727559310:AAHIcXnpIXIi1hiQUrBPi_ZUlEWeWE2Cu8c'
-  const CHAT_ID   = '6935623073'
-
-  /* ── Submit handler → Telegram ── */
+  /* ── Submit handler → Serverless API ── */
   const handleSubmit = async (e) => {
     e.preventDefault()
     const validationErrors = validate()
@@ -55,25 +52,16 @@ export default function Contact() {
     setErrors({})
     setStatus('loading')
 
-    const text =
-      `📬 <b>Yangi xabar — Portfolio!</b>\n\n` +
-      `👤 <b>Ism:</b> ${form.name}\n` +
-      `📧 <b>Email:</b> ${form.email}\n` +
-      `📝 <b>Loyiha:</b>\n${form.project}`
-
     try {
-      const res = await fetch(
-        `https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`,
-        {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            chat_id:    CHAT_ID,
-            text,
-            parse_mode: 'HTML',
-          }),
-        }
-      )
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: form.name,
+          email: form.email,
+          project: form.project,
+        }),
+      })
       if (res.ok) {
         setStatus('success')
         setForm(INITIAL_FORM)

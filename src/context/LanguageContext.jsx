@@ -104,6 +104,16 @@ export const TRANSLATIONS = {
           subtitle: 'Travel & Tour Booking Platform',
           desc:     "An interactive travel and tour booking platform showcasing Uzbekistan's breathtaking destinations. Built with performance-first architecture, dynamic route filtering, and a seamless booking experience.",
         },
+        {
+          title:    'Tixaya Roskosh',
+          subtitle: 'Boutique Festival Landing Page',
+          desc:     'An atmospheric website for the "Quiet Luxury" boutique festival in Sochi — featuring refined typography, smooth scroll animations, live music & wellness program showcase, and ticket registration.',
+        },
+        {
+          title:    'Profir_space',
+          subtitle: 'AI Short-Video Monetization Studio',
+          desc:     'A sleek dark-mode web platform for an AI-powered short-video monetization studio — built with an architectural studio grid, interactive tool showcase, and conversion-focused UX.',
+        },
       ],
     },
 
@@ -252,6 +262,16 @@ export const TRANSLATIONS = {
           title:    'Meros Travel',
           subtitle: 'Платформа туров и бронирования',
           desc:     'Интерактивная платформа туров по Узбекистану. Производительная архитектура, динамическая фильтрация маршрутов и удобный процесс бронирования.',
+        },
+        {
+          title:    'Тихая Роскошь',
+          subtitle: 'Сайт бутик-фестиваля в Сочи',
+          desc:     'Атмосферный сайт для бутик-фестиваля «Тихая Роскошь» в Сочи — с утончённой типографикой, плавными анимациями, программой практик и живой музыки, а также удобной регистрацией.',
+        },
+        {
+          title:    'Profir_space',
+          subtitle: 'AI-студия для заработка на коротких видео',
+          desc:     'Современная тёмная веб-платформа для нейросетевой студии по созданию и монетизации коротких видео — с технологичным интерфейсом, витриной инструментов и продуманным UX.',
         },
       ],
     },

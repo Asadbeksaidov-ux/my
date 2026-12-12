@@ -110,20 +110,42 @@
 }
 
 .portfolio__preview-icon {
-  font-size: 4rem;
+  width: 78px;
+  height: 78px;
+  border-radius: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255,255,255,0.08);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   animation: float 5s ease-in-out infinite;
   z-index: 2;
   position: relative;
   /* Fade out smoothly when overlay appears */
   opacity: 1;
   transform: scale(1);
-  transition: opacity 0.3s ease-in-out, transform 0.3s ease-in-out;
+  transition: opacity 0.25s ease-in-out, transform 0.25s ease-in-out, box-shadow 0.25s ease-in-out;
 }
 
-/* When the parent preview has an active overlay, hide the sticker */
+.portfolio__preview-icon--gold {
+  color: var(--gold-light);
+  background: radial-gradient(circle at top left, rgba(212,175,55,0.20), rgba(212,175,55,0.05));
+  border-color: rgba(212,175,55,0.28);
+  box-shadow: 0 10px 30px rgba(212,175,55,0.14), inset 0 1px 0 rgba(255,255,255,0.08);
+}
+
+.portfolio__preview-icon--cyan {
+  color: var(--cyan-light);
+  background: radial-gradient(circle at top left, rgba(0,229,255,0.18), rgba(0,229,255,0.04));
+  border-color: rgba(0,229,255,0.26);
+  box-shadow: 0 10px 30px rgba(0,229,255,0.12), inset 0 1px 0 rgba(255,255,255,0.08);
+}
+
+/* When the parent preview has an active overlay, hide the icon badge cleanly */
 .portfolio__preview:has(.portfolio__overlay--visible) .portfolio__preview-icon {
   opacity: 0;
-  transform: scale(0.75);
+  transform: scale(0.82);
 }
 
 /* Background line pattern for preview */

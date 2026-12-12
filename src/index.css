@@ -278,6 +278,7 @@ body::before {
   letter-spacing: 0.04em;
   transition: all var(--transition-mid);
   position: relative;
+  isolation: isolate;
   overflow: hidden;
   cursor: pointer;
 }
@@ -288,6 +289,8 @@ body::before {
   inset: 0;
   border-radius: inherit;
   opacity: 0;
+  z-index: -1;
+  pointer-events: none;
   transition: opacity var(--transition-mid);
 }
 
