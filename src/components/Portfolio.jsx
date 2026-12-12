@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { ExternalLink, Globe, Building2, Compass, Sparkles, Clapperboard } from 'lucide-react'
+import { ExternalLink, Globe } from 'lucide-react'
 import { useLanguage } from '../context/LanguageContext'
 import './Portfolio.css'
 
@@ -10,7 +10,7 @@ const PROJECTS_DATA = [
     category: 'web',
     tags: ['HTML5', 'CSS3', 'JavaScript', 'Reservation API'],
     color: 'gold',
-    Icon: Building2,
+    image: '/projects/meros-khiva.webp',
     featured: true,
   },
   {
@@ -19,7 +19,7 @@ const PROJECTS_DATA = [
     category: 'react',
     tags: ['React', 'CSS Grid', 'REST API', 'i18n'],
     color: 'cyan',
-    Icon: Compass,
+    image: '/projects/meros-travel.webp',
     featured: true,
   },
   {
@@ -28,7 +28,7 @@ const PROJECTS_DATA = [
     category: 'web',
     tags: ['Next.js', 'React', 'Responsive UI', 'Custom Typography'],
     color: 'gold',
-    Icon: Sparkles,
+    image: '/projects/tixaya-roskosh.webp',
     featured: false,
   },
   {
@@ -37,7 +37,7 @@ const PROJECTS_DATA = [
     category: 'web',
     tags: ['HTML5', 'Tailwind CSS', 'JavaScript', 'AI Studio UI'],
     color: 'cyan',
-    Icon: Clapperboard,
+    image: '/projects/profir-space.webp',
     featured: false,
   },
 ]
@@ -67,7 +67,6 @@ export default function Portfolio() {
         <div className="portfolio__grid">
           {PROJECTS_DATA.map((project, i) => {
             const data = t.portfolio.projects[i]
-            const Icon = project.Icon
             return (
             <div
               key={project.id}
@@ -91,14 +90,13 @@ export default function Portfolio() {
                     </div>
                   </div>
                   <div className={`portfolio__browser-content portfolio__browser-content--${project.color}`}>
-                    <div className={`portfolio__preview-icon portfolio__preview-icon--${project.color}`}>
-                      <Icon size={34} strokeWidth={1.6} />
-                    </div>
-                    <div className="portfolio__preview-lines">
-                      {[...Array(5)].map((_, j) => (
-                        <div key={j} className={`portfolio__preview-line portfolio__preview-line--${j}`} />
-                      ))}
-                    </div>
+                    <img
+                      src={project.image}
+                      alt={data.title}
+                      className="portfolio__preview-img"
+                      loading="lazy"
+                      decoding="async"
+                    />
                   </div>
                 </div>
 
